@@ -186,7 +186,7 @@ Writing the FPGA's flash for good is out of scope until there is a working repla
 
 *Figure 8.7 — The open decisions. Only the read-only CAT tests have been done.*
 
-- **Read-only CAT tests (done, 2026-10-28).** The owner ran `VE0;`…`VE3;`, `JP0710;`, `FD000;`…`FD002;`, `PE000;`,
+- **Read-only CAT tests (done, 2026-10-28).** Sent `VE0;`…`VE3;`, `JP0710;`, `FD000;`…`FD002;`, `PE000;`,
   `SPIR;` and `E8;`; every answer matched the analysis ([section 5.7](05-CAT-remote-control#57-the-read-only-tests-on-the-radio)). The set forms
   that rewrite EEPROM, calibration or the region were not sent and stay off the list.
 - **Debug console, step 0 or step 1.** The JTAG RAM write first (needs a probe), or straight to the SD-card patch.
@@ -196,7 +196,7 @@ Writing the FPGA's flash for good is out of scope until there is a working repla
 - **A possible US 60 m transmit check.** In MAIN's US band table the 60 m channels are single-frequency rows, and the
   compare can never match a row whose start equals its end. So, as written, 60 m transmit in the US table appears
   never to be allowed *(inference)*. Only an on-air test would confirm it, and that keys the transmitter. It needs a radio with
-  the US code 0x315B; the owner's radio has the wide code 0x50E2, whose table covers 60 m as an ordinary range.
+  the US code 0x315B; the tested radio has the wide code 0x50E2, whose table covers 60 m as an ordinary range.
 
 Some open questions don't need the radio at all. Two of the project's open contradictions, how `PS1;` powers the radio
 on and the 12 kHz vs 16 kHz audio rate, are code questions. A third, the SDR flash layout (the FPGA boots from flash
@@ -220,8 +220,8 @@ would still need approval.
    and test DISPLAY changes in RAM before you flash them.
 
 Two more rules sit beside these. Transmit-path changes (DSP, FPGA TX path, power or band limits) must keep the radio
-within the owner's licence conditions (FCC Part 97 in the US). Patched and decoded images come from Yaesu's
-copyrighted firmware: they stay on the owner's machine and radio and are never committed or published.
+within the operator's licence conditions (FCC Part 97 in the US). Patched and decoded images come from Yaesu's
+copyrighted firmware: they stay local and are never committed or published.
 
 ### 8.8 Where to look
 

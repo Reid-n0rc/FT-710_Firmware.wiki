@@ -123,7 +123,7 @@ has 10 more, searched only when the main table has no match. Together that is 11
   - **`XT` (TX clarifier) is not implemented.** The mnemonic is in the table, but there is no code behind it, so it always answers
     `?;`. The clarifier's TX switch is reached through `CF` instead.
   - **`VE` (firmware version) needs a parameter.** The current manual writes it `VEP1;`, with P1 = 0 MAIN, 1 DISPLAY, 2 SDR,
-    3 DSP. The old form from manual 2211-A, `VE;`, answers `?;`. On the owner's radio `VE0;` answers `VE00112;` (V01-12), as the code predicted *(fact, radio check 2026-10-28)*.
+    3 DSP. The old form from manual 2211-A, `VE;`, answers `?;`. On the tested radio `VE0;` answers `VE00112;` (V01-12), as the code predicted *(fact, radio check 2026-10-28)*.
 - **22 undocumented:** `BY E8 E9 ED EK EM EN EU EO FD FS JP KT PE QS RC RD RS RT RU SP ZZ`. `EO` was still in the older
   manual 2211-A and was dropped in 2306-C. Section 5.5 sorts them by risk.
 
@@ -213,7 +213,7 @@ For what these hooks could mean for experiments, see [chapter 8](08-Hacking-and-
 
 All of the above comes from reading the firmware. The project's rule is that nothing is sent to the radio without the owner's
 explicit approval, each time. The CAT analysis proposed a short list of **read-only** commands as safe first tests, and on
-2026-10-28 the owner approved them and ran them on their FT-710:
+2026-10-28 they were run on an FT-710:
 
 - `VE0;` to `VE3;`: the four firmware versions.
 - `JP0710;`: the region code (the read form only).

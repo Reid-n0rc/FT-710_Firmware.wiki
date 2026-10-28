@@ -2,7 +2,7 @@
 
 This guide explains how the FT-710's firmware works, in plain language and with pictures. It is for anyone who knows what a CPU, a serial
 port and an FPGA are and wants to understand what goes on inside the radio. You don't need to read code. It summarises a long
-reverse-engineering project on the owner's own radio. The detailed reference pages, with every address and every piece of evidence, live
+reverse-engineering project. The detailed reference pages, with every address and every piece of evidence, live
 elsewhere in this repository, and each chapter ends with links to them.
 
 ![Overview of the FT-710: four chips (DISPLAY, MAIN, SDR FPGA, IF DSP) inside the case, the links between them, the antenna, the speaker and the USB connection to a PC, with badges showing which chapter covers each part](img/00-guide-map.svg)
