@@ -182,20 +182,21 @@ Writing the FPGA's flash for good is out of scope until there is a working repla
 
 ### 8.6 Decisions waiting for the owner
 
-![A clipboard checklist with five unchecked items: read-only CAT tests, debug console step 0 or 1, FPGA hello stage 1, read the FPGA package marking, and a possible US 60 m TX check, each tagged with its risk](img/08-decisions.svg)
+![A clipboard checklist with five items, each tagged with its risk: read-only CAT tests (ticked, done), debug console step 0 or 1, FPGA hello stage 1, read the FPGA package marking, and a possible US 60 m TX check](img/08-decisions.svg)
 
-*Figure 8.7 — The open decisions. Nothing on this list has been done yet.*
+*Figure 8.7 — The open decisions. Only the read-only CAT tests have been done.*
 
-- **Read-only CAT tests.** Which undocumented query forms may be sent? The suggested candidates are `VE0;`…`VE3;`,
-  `JP0710;`, `FD000;`…`FD002;`, `PE000;` and `SPIR;`. `E8` is read-only too but returns about 10 kB. The set forms
-  that rewrite EEPROM, calibration or the region are never on this list.
+- **Read-only CAT tests (done, 2026-10-28).** The owner ran `VE0;`…`VE3;`, `JP0710;`, `FD000;`…`FD002;`, `PE000;`,
+  `SPIR;` and `E8;`; every answer matched the analysis ([section 5.7](05-CAT-remote-control#57-the-read-only-tests-on-the-radio)). The set forms
+  that rewrite EEPROM, calibration or the region were not sent and stay off the list.
 - **Debug console, step 0 or step 1.** The JTAG RAM write first (needs a probe), or straight to the SD-card patch.
 - **FPGA stage 1.** The no-pin test design over J2001.
 - **Read the FPGA package marking.** The pin usage fits only two packages, CSG324 or FGG484, and the chip ID doesn't
   tell which. The marking under the SDR module's shield must be read before any design that drives a pin.
 - **A possible US 60 m transmit check.** In MAIN's US band table the 60 m channels are single-frequency rows, and the
   compare can never match a row whose start equals its end. So, as written, 60 m transmit in the US table appears
-  never to be allowed *(inference)*. Only an on-air test would confirm it, and that keys the transmitter.
+  never to be allowed *(inference)*. Only an on-air test would confirm it, and that keys the transmitter. It needs a radio with
+  the US code 0x315B; the owner's radio has the wide code 0x50E2, whose table covers 60 m as an ordinary range.
 
 Some open questions don't need the radio at all. Two of the project's open contradictions, how `PS1;` powers the radio
 on and the 12 kHz vs 16 kHz audio rate, are code questions. A third, the SDR flash layout (the FPGA boots from flash

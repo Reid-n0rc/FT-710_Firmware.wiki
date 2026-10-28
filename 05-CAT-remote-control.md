@@ -123,7 +123,7 @@ has 10 more, searched only when the main table has no match. Together that is 11
   - **`XT` (TX clarifier) is not implemented.** The mnemonic is in the table, but there is no code behind it, so it always answers
     `?;`. The clarifier's TX switch is reached through `CF` instead.
   - **`VE` (firmware version) needs a parameter.** The current manual writes it `VEP1;`, with P1 = 0 MAIN, 1 DISPLAY, 2 SDR,
-    3 DSP. The old form from manual 2211-A, `VE;`, answers `?;`. `VE0;` should answer `VE00112;` for V01-12 *(inference)*.
+    3 DSP. The old form from manual 2211-A, `VE;`, answers `?;`. On the owner's radio `VE0;` answers `VE00112;` (V01-12), as the code predicted *(fact, radio check 2026-10-28)*.
 - **22 undocumented:** `BY E8 E9 ED EK EM EN EU EO FD FS JP KT PE QS RC RD RS RT RU SP ZZ`. `EO` was still in the older
   manual 2211-A and was dropped in 2306-C. Section 5.5 sorts them by risk.
 
@@ -200,14 +200,15 @@ and calibration data directly.
 
 For what these hooks could mean for experiments, see [chapter 8](08-Hacking-and-custom-firmware#8-hacking-and-custom-firmware).
 
-### 5.7 Tests waiting for the owner's approval
+### 5.7 The read-only tests on the radio
 
-![Proposed read-only tests](img/05-pending-tests.svg)
+![The read-only tests and the radio's answers, all confirmed](img/05-pending-tests.svg)
 
-*Figure 5.8 — The proposed first tests on the real radio. All are reads; none has been sent yet.*
+*Figure 5.8 — The first tests on the real radio (2026-10-28). All are reads, and every answer matched the analysis.*
 
 All of the above comes from reading the firmware. The project's rule is that nothing is sent to the radio without the owner's
-explicit approval, each time. The CAT analysis proposed a short list of **read-only** commands as safe first tests:
+explicit approval, each time. The CAT analysis proposed a short list of **read-only** commands as safe first tests, and on
+2026-10-28 the owner approved them and ran them on their FT-710:
 
 - `VE0;` to `VE3;`: the four firmware versions.
 - `JP0710;`: the region code (the read form only).
@@ -216,8 +217,14 @@ explicit approval, each time. The CAT analysis proposed a short list of **read-o
 - `SPIR;`: the 12 ADC readings.
 
 `E8` is also read-only, but its 10 kB answer floods the port. The writes `SPSW`, `SPDW`, `SPW`, `SPAWE`, `E9`, `ZZ` and a `JP` set
-are on the "never send" list. **None of these commands has been tested on the radio yet.** The expected answers in the figure are
-predictions from the code.
+are on the "never send" list. **Every answer matched the format decoded from the code.** A few things were learned:
+
+- The radio runs exactly the firmware this project decompiles: MAIN V01-12, DISPLAY V01-08, SDR V01-04, DSP V01-01.
+- Its region code is **0x50E2**, the wide (TX-expanded) partner of the US code; the `JP` check bytes really are the complements,
+  and the EEPROM header carries the stamp 2023-06-26 08:56, most likely the factory programming *(inference)*.
+- `E8` returned the full 10 674-byte frame with a correct signature and checksum.
+
+The raw replies are in [cat-commands.md](https://github.com/Reid-n0rc/FT-710_Firmware/blob/main/docs/cat-commands.md#radio-checks).
 
 ### 5.8 Menu settings over CAT: the EX command
 

@@ -42,7 +42,7 @@
   - [5.4 The command map: documented and firmware-only](05-CAT-remote-control#54-the-command-map-documented-and-firmware-only)
   - [5.5 The 22 undocumented commands, by risk](05-CAT-remote-control#55-the-22-undocumented-commands-by-risk)
   - [5.6 The SP service family](05-CAT-remote-control#56-the-sp-service-family)
-  - [5.7 Tests waiting for the owner's approval](05-CAT-remote-control#57-tests-waiting-for-the-owners-approval)
+  - [5.7 The read-only tests on the radio](05-CAT-remote-control#57-the-read-only-tests-on-the-radio)
   - [5.8 Menu settings over CAT: the EX command](05-CAT-remote-control#58-menu-settings-over-cat-the-ex-command)
   - [5.9 Where to look](05-CAT-remote-control#59-where-to-look)
 - **[6. Inside MAIN and DISPLAY](06-Inside-MAIN-and-DISPLAY)**
