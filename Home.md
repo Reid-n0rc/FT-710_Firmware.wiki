@@ -17,5 +17,12 @@ time they appear.
 claim follows from the evidence but wasn't seen directly. *(guess)* marks an educated guess. Nothing in this guide has been tested on the
 radio itself unless the text says so. The project's rule is that nothing is written to the radio without the owner's explicit approval.
 
+> **Trying the undocumented CAT commands?** The FT-710 answers 22 CAT commands that Yaesu doesn't publish, including service
+> commands that can change the radio's region or overwrite its factory calibration. Start with
+> **[Undocumented CAT commands: risks, paths back and backups](https://github.com/Reid-n0rc/FT-710_Firmware/blob/main/docs/cat-undocumented.md)**: what each command changes, how to undo
+> it, and how to back up your memories, menus, region code and calibration first. The plain-language tour is
+> [chapter 5.5](05-CAT-remote-control#55-the-22-undocumented-commands-by-risk), and the full firmware reference is
+> [cat-commands.md](https://github.com/Reid-n0rc/FT-710_Firmware/blob/main/docs/cat-commands.md#extended-table).
+
 **Colours.** Each chip keeps the same colour in every picture: blue for MAIN, green for DISPLAY, purple for the IF DSP,
 orange for the SDR FPGA and grey for other hardware. Red marks something dangerous, and amber marks something to be careful with.

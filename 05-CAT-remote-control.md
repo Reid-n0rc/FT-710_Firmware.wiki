@@ -137,12 +137,17 @@ The manual and the firmware also disagree on smaller points: a few digit counts,
 
 *Figure 5.6 — The 22 undocumented commands on a risk ladder. Only E8 and the read forms are harmless.*
 
+> **Before you try any of them**, read [Undocumented CAT commands: risks, paths back and backups](https://github.com/Reid-n0rc/FT-710_Firmware/blob/main/docs/cat-undocumented.md). It gives
+> the way back for every command and the backup steps (SD card, `tools/cat_backup.py`). Some changes, like a lost factory
+> calibration, can only be undone from a backup.
+
 **Does nothing (13).** Nine mnemonics, `BY ED EK EU RC RD RS RT RU`, sit in the main table with no code behind them; they answer
 `?;`. Three more, `EN FS QS`, have a stub that only raises the error flag, so they answer `?;` as well. `KT` is in the extended table
 but has no code at all, so it gets no reply. They may be leftovers from other Yaesu models *(guess)*.
 
-**Read-only.** `E8` dumps the radio's whole settings and memory image, 10 665 bytes of data, scrambled with a random key byte,
-in one 10 674-byte reply. It changes nothing, but it floods the port. It looks like a clone or backup export, the mirror image of `E9`.
+**Read-only.** `E8` dumps the radio's memory channels (the memory header and 117 channels; not the menus, calibration or region),
+10 665 bytes of data scrambled with a random key byte, in one 10 674-byte reply. It changes nothing, but it floods the port. It looks
+like a clone or backup export, the mirror image of `E9`.
 
 **Changes settings (medium risk).**
 - `FD` reads the scope start frequencies: `FD000;` the dial, `FD001;` the CURSOR-mode start, `FD002;` the FIX-mode start of the
@@ -163,8 +168,8 @@ in one 10 674-byte reply. It changes nothing, but it floods the port. It looks l
 - `JP` reads and writes the [destination code](Glossary#glossary), the region that picks the market version. `JP0710;` reads it; a write
   saves a new code to EEPROM, reloads the defaults and requests a restart. The code most likely sets band limits and TX coverage
   *(inference)*.
-- `E9` is the restore side of `E8`: it unscrambles a 10 kB image, checks a signature and a checksum, and writes all settings and
-  memory channels to EEPROM. A bad image can corrupt the configuration.
+- `E9` is the restore side of `E8`: it unscrambles a 10 kB image, checks a signature and a checksum, and writes the memory channels
+  to EEPROM. A bad image can corrupt them.
 - `SP` is a whole service family; it gets its own section.
 
 ### 5.6 The SP service family
@@ -268,6 +273,7 @@ inside MAIN.
 
 | Topic | Reference page | Key names and addresses (MAIN V01-12) |
 |---|---|---|
+| Risks, paths back and backups for the undocumented commands | [cat-undocumented.md](https://github.com/Reid-n0rc/FT-710_Firmware/blob/main/docs/cat-undocumented.md) | `tools/cat_backup.py` |
 | Every command, documented or not, with risk | [cat-commands.md](https://github.com/Reid-n0rc/FT-710_Firmware/blob/main/docs/cat-commands.md) | `cat_mnemonics` 0xFFF805EC (104), `cat_ext_mnemonics` 0xFFF806BC (10) |
 | Per-command details of the 104 main-table commands | [cat-commands-primary.md](https://github.com/Reid-n0rc/FT-710_Firmware/blob/main/docs/cat-commands-primary.md) | `cat_FA_FB` 0xFFFA99BD, `freq_in_range`, `vfo_tune_locked` |
 | Parser, queue, reply, AI, ports | [code/main/cat.md](https://github.com/Reid-n0rc/FT-710_Firmware/blob/main/docs/code/main/cat.md) | `cat_rx_complete` 0xFFFB1B50, ring 0x1E14C (60 × 0x6A), `cat_parse` 0xFFFA347C, `cat_dispatch` 0xFFFA3B6E, `cat_reply_error` 0xFFFB0166, `cat_send_reply` 0xFFFB1D12, `cat_ai_poll` 0xFFFDD797, `cat_ai_holdoff` 0xFFFDDB6A |

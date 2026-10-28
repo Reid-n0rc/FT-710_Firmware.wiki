@@ -87,7 +87,8 @@ Short definitions of the terms used in this guide, in alphabetical order.
 - **SEMA42**: RT685 hardware semaphore block; a gate that only one core can hold at a time.
 - **Serial boot mode**: RX651 start-up mode, selected by a pin at reset, in which the boot ROM accepts programming commands over SCI1.
 - **service CAT commands**: The undocumented `SP…` CAT family (`SPSR/SPSW`, `SPDR/SPDW`) that reads and writes FPGA/DSP registers directly.
-- **Settings image**: The 10 665-byte block of settings and memory channels dumped by `E8` and restored by `E9`.
+- **Settings image**: The 10 665-byte block dumped by `E8` and restored by `E9`: the memory header and 117 memory channels. Menus,
+  calibration and the region code are not in it.
 - **SFL**: Yaesu's firmware file container: 512-byte comment box, 64-byte tag line, payload scrambled with a 43-byte additive key.
 - **shadow register**: MAIN's copy of the last value a remote register acknowledged; a write is sent only when the wanted value differs.
 - **shift register**: A chip that takes bits in serially and presents them on parallel outputs; MAIN uses a chain of them to reach the PA board.
