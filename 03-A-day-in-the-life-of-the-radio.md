@@ -177,14 +177,18 @@ disabled" setting or calibration byte is set, if CAT has been disabled from the 
 TX frequency in the **region table** chosen by the radio's destination code. A row allows TX when `lo <= f < hi`. If TX is refused,
 MAIN raises the `TXINH` line, and if the radio was transmitting, it starts the switch back to RX.
 
-**The US 60 m quirk.** The US table lists the 60 m channels as single frequencies, rows with `lo == hi`. The figure below shows why such a
-row can never pass a `lo <= f < hi` test. The code has an extra check for the 60 m channel memories, but it only runs after a row has
-matched, which never happens. As written, **60 m TX in the US table appears never to be allowed** *(inference)*. This needs an on-air test,
-and that must not be done without the owner's approval.
+**60 m in the US table.** Europe's table has one row for the whole 60 m segment. The US table instead has one row per channel, from
+the channel frequency to one hertz above it, so each row matches exactly that frequency. After such a match MAIN makes one more check:
+the transmitting side must be on one of the 60 m memory channels (501–515 or EMG). So with the US region code, **60 m transmit works
+on the exact channel frequencies, from the 60 m memories only, not from the VFO**. In split, the same check applies to the transmit
+VFO. *(An earlier version of this guide read these rows as zero-width and concluded that 60 m TX could never work; that was wrong.)*
 
-![A frequency axis from 5320 to 5410 kHz: the Europe row is a green bar; the US rows are single points, each marked refused; two boxes work through the test](img/03-us-60m-quirk.svg)
+These channels predate the US rules of February 2026, which add a 5351.5–5366.5 kHz segment that firmware V01-12 doesn't know about.
+Issue [#103](https://github.com/Reid-n0rc/FT-710_Firmware/issues/103) plans the fix.
 
-*Figure 3.6 — A range row passes the test; a single-point row cannot, because no f is both ≥ 5332 and < 5332.*
+![A frequency axis from 5320 to 5410 kHz: the Europe row is a green bar; the US rows are one-hertz channel rows, each allowed at its exact frequency from a 60 m memory; two boxes work through the test](img/03-us-60m-quirk.svg)
+
+*Figure 3.6 — A range row allows the whole segment; a US channel row allows only its exact frequency, and only from a 60 m memory.*
 
 **The sequencer.** Once the request is allowed, the RX/TX sequencer steps through its states. Each step waits for a short soft timer,
 a few milliseconds long:

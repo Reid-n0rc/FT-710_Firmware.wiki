@@ -182,7 +182,7 @@ Writing the FPGA's flash for good is out of scope until there is a working repla
 
 ### 8.6 Decisions waiting for the owner
 
-![A clipboard checklist with five items, each tagged with its risk: read-only CAT tests (ticked, done), debug console step 0 or 1, FPGA hello stage 1, read the FPGA package marking, and a possible US 60 m TX check](img/08-decisions.svg)
+![A clipboard checklist with five items, each tagged with its risk: read-only CAT tests (ticked, done), debug console step 0 or 1, FPGA hello stage 1, read the FPGA package marking, and the US 60 m update for the 2026 rules](img/08-decisions.svg)
 
 *Figure 8.7 — The open decisions. Only the read-only CAT tests have been done.*
 
@@ -193,10 +193,9 @@ Writing the FPGA's flash for good is out of scope until there is a working repla
 - **FPGA stage 1.** The no-pin test design over J2001.
 - **Read the FPGA package marking.** The pin usage fits only two packages, CSG324 or FGG484, and the chip ID doesn't
   tell which. The marking under the SDR module's shield must be read before any design that drives a pin.
-- **A possible US 60 m transmit check.** In MAIN's US band table the 60 m channels are single-frequency rows, and the
-  compare can never match a row whose start equals its end. So, as written, 60 m transmit in the US table appears
-  never to be allowed *(inference)*. Only an on-air test would confirm it, and that keys the transmitter. It needs a radio with
-  the US code 0x315B; the tested radio has the wide code 0x50E2, whose table covers 60 m as an ordinary range.
+- **US 60 m update for the 2026 rules.** Firmware V01-12 allows US 60 m transmit only on the old channel frequencies, from the
+  60 m memories. The new 5351.5–5366.5 kHz segment needs a MAIN patch, planned in issue
+  [#103](https://github.com/Reid-n0rc/FT-710_Firmware/issues/103), including split operation in the segment.
 
 Some open questions don't need the radio at all. Two of the project's open contradictions, how `PS1;` powers the radio
 on and the 12 kHz vs 16 kHz audio rate, are code questions. A third, the SDR flash layout (the FPGA boots from flash
@@ -235,7 +234,7 @@ copyrighted firmware: they stay local and are never committed or published.
 | Groundwork task: encoder, patches, plans | [tasks/T16-custom-firmware.md](https://github.com/Reid-n0rc/FT-710_Firmware/blob/main/docs/tasks/T16-custom-firmware.md) |
 | Hidden DISPLAY console and its commands | [code/display/input.md](https://github.com/Reid-n0rc/FT-710_Firmware/blob/main/docs/code/display/input.md) |
 | Storage and debug access table; open contradictions C6, C7, C9 | [code/system.md](https://github.com/Reid-n0rc/FT-710_Firmware/blob/main/docs/code/system.md#24-storage-and-debug-access) |
-| US band table and the 60 m single-point rows | [code/main/tx-protection.md](https://github.com/Reid-n0rc/FT-710_Firmware/blob/main/docs/code/main/tx-protection.md) |
+| US band table and the 60 m channel rows | [code/main/tx-protection.md](https://github.com/Reid-n0rc/FT-710_Firmware/blob/main/docs/code/main/tx-protection.md) |
 | Candidate read-only CAT queries | [tasks/T09-cat-commands.md](https://github.com/Reid-n0rc/FT-710_Firmware/blob/main/docs/tasks/T09-cat-commands.md), [cat-commands.md](https://github.com/Reid-n0rc/FT-710_Firmware/blob/main/docs/cat-commands.md) |
 | FPGA debug console `[IF]>` | [code/sdr/netlist.md](https://github.com/Reid-n0rc/FT-710_Firmware/blob/main/docs/code/sdr/netlist.md) |
 
