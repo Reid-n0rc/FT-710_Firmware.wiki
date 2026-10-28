@@ -1,0 +1,113 @@
+## Glossary
+
+Short definitions of the terms used in this guide, in alphabetical order.
+
+- **8N2**: UART line format: 8 data bits, no parity, 2 stop bits.
+- **ACK / NAK**: Single-byte "received OK" (0x06) and "received bad" (0x15) answers on the serial links.
+- **ADC / DAC**: Analogue-to-digital / digital-to-analogue converter.
+- **AF-FFT**: The audio-frequency spectrum the DSP computes and sends to the DISPLAY.
+- **AGC**: Automatic gain control: keeps the audio level steady as the signal strength changes.
+- **ALC**: Automatic level control of the transmitter drive.
+- **Archive attribute**: FAT file flag set when a file is written; the update loader requires it.
+- **Auto information (AI)**: CAT mode in which the radio sends changed values to the PC without being asked; switched on per port with `AI1;`.
+- **Band stack**: Per VFO, three stored records for each of the 12 bands, recalled with the band keys.
+- **bit-banging**: Driving a serial bus by toggling GPIO pins in software instead of using a hardware peripheral.
+- **Bitstream**: The configuration file of an FPGA: the bits that set every logic table, memory and wire switch.
+- **Boot ROM**: Fixed code inside a chip that runs at reset and can program the chip's flash over a serial port.
+- **BRAM**: Block RAM; on-chip 18/36 Kbit memories of an FPGA, which can be pre-loaded with tables.
+- **BSCANE2**: A Xilinx primitive that lets the FPGA design add its own registers to the JTAG chain.
+- **Calibration table (`cfg105`)**: 261-byte factory alignment table in EEPROM, reached by `SPN` (inference for its meaning).
+- **CAT**: Computer Aided Transceiver: Yaesu's text command protocol for controlling the radio from a PC (`FA…;`, `MD…;`).
+- **Checksum**: Here an 8-bit sum of the frame bytes, used by the binary `SP` sub-commands.
+- **codec**: A chip with both an ADC and a DAC for audio; here the TI TLV320AIC3204 between the DSP and the speaker/mic.
+- **COM port**: The PC's name for a serial port, here a virtual one provided over USB.
+- **Cortex-M33**: Arm's 32-bit microcontroller core; the IF DSP chip's control processor (198 MHz).
+- **CP2105**: Silicon Labs dual USB-to-UART bridge that gives the PC its two CAT COM ports.
+- **CRC-32**: 32-bit cyclic redundancy check used to detect corrupted data (zlib variant here).
+- **CTCSS**: Sub-audible tone (67-254 Hz) sent with FM speech to open a receiver's squelch.
+- **DDC**: Digital down-converter: mixes a sampled RF signal down to near zero and filters it to a narrow, slower stream.
+- **DDR**: Double data rate; one bit on each clock edge.
+- **Destination code / region table**: The stored region code and the table of TX frequency ranges it selects.
+- **DMA**: Direct memory access: hardware that copies data between a peripheral and memory without the CPU.
+- **double buffering**: Drawing into a hidden copy of a frame buffer and then swapping it with the visible one, to avoid flicker.
+- **DSP**: Digital signal processor; here the HiFi4 core in the i.MX RT685 (the "IFDSP").
+- **DSP48**: Xilinx's hard multiply-accumulate block inside 7-series FPGAs.
+- **DSP_CLK**: The clock the FPGA generates for the RT685. The IF DSP code assumes 18.432 MHz; the FPGA pages estimate other values, so this is still open.
+- **EEPROM**: Electrically erasable memory that keeps data without power; MAIN keeps all settings in a 32 KB SPI EEPROM.
+- **EX command**: The CAT command that reads and writes setup-menu items by group, sub-group and item number.
+- **FASM**: FPGA assembly: a text list of the features (switches, tables, options) a bitstream turns on.
+- **FFC**: Flat flexible cable; the debug headers are FFC sockets that need a breakout board.
+- **FINE**: Renesas' one-wire debug interface used by the E1/E2 emulators.
+- **Flash bank / bank flag**: DISPLAY keeps two firmware copies (banks) in its SPI flash and boots the one whose 20-byte flag record is valid; an update writes the other bank.
+- **FPGA**: Field-programmable gate array: a chip of configurable logic; here a Xilinx Artix-7 XC7A50T.
+- **FreeRTOS**: Small open-source real-time operating system; runs the M33's tasks.
+- **FT4222H**: FTDI's USB-to-SPI bridge chip that lets a PC read the scope and status data.
+- **GPIO**: General-purpose input/output pin controlled directly by software.
+- **Handler**: The firmware function that carries out one CAT command after the parser has found it.
+- **HiFi4**: The Cadence DSP core inside the RT685 that runs the receive and transmit audio threads.
+- **Hold-off**: A short wait (200 ms for CAT AI) before the next automatic message is sent.
+- **I2S**: Three-wire serial bus (bit clock, frame clock, data) for streaming audio samples.
+- **IFDSP / RT685**: The NXP i.MX RT685 (Cortex-M33 + HiFi4 DSP core) that does the audio-frequency signal processing.
+- **interrupt**: A hardware signal that briefly stops the running code to run a short handler (for example a timer tick).
+- **ISP (in-system programming)**: Programming a chip's flash in the finished product through its boot ROM, here NXP's serial ISP on the RT685.
+- **µITRON**: A Japanese standard API for small real-time kernels; NORTi (from MiSPO) is the implementation used on DISPLAY.
+- **JTAG**: The standard 4/5-wire test and debug port used to halt CPUs, read and write memory, and load FPGAs.
+- **LMS**: Least-mean-squares adaptive filter that adjusts its own coefficients while it runs.
+- **LUT**: Lookup table; the FPGA's basic logic cell, a small truth table with up to six inputs.
+- **LVDS**: Low-voltage differential signalling: fast pairs of wires used between the ADC/DAC and the FPGA.
+- **machine mode**: The RT685 console mode (entered with `i DB00`) without echo or prompts, used by MAIN.
+- **Main loop**: MAIN's single endless loop that runs every task in turn; MAIN has no operating system.
+- **MMCM**: Xilinx clock generator (mixed-mode clock manager) that multiplies and divides clocks.
+- **Mnemonic**: The two-letter name at the start of every CAT command, such as `FA` or `MD`.
+- **MOX**: Manual transmit: a front-panel button that keys the transmitter.
+- **MU (Messaging Unit)**: RT685 hardware block that gives each core flag bits and mailbox registers the other core can see.
+- **NCO**: Numerically controlled oscillator: the digital local oscillator inside the FPGA that sets the receive or transmit frequency.
+- **Netlist**: A list of circuit cells and the wires (nets) between them.
+- **NMI**: Non-maskable interrupt, an interrupt that software cannot switch off; MAIN's watchdog raises one instead of resetting.
+- **Operating record**: The 90-byte record per VFO that holds mode, settings, clarifier, frequency and name; memories use the same layout.
+- **Option-setting memory**: 116 bytes in the RX651 flash that hold its protection and start-up settings (ID code, lock bits, watchdog start).
+- **OTP fuses**: One-time-programmable bits in the RT685 that can enable signed or encrypted boot.
+- **Project X-Ray**: Open-source database that documents the meaning of Xilinx 7-series configuration bits.
+- **PTT**: Push-to-talk: any input that puts the radio into transmit.
+- **QMB**: Quick Memory Bank: a small set of quick-store memory slots.
+- **QSPI flash**: Serial NOR flash on a 4-bit SPI bus, used to store firmware or an FPGA bitstream.
+- **RAM mirror**: MAIN's byte-for-byte copy of the EEPROM in RAM; all code works on it and writes back selectively.
+- **register file**: A block of numbered 16-bit values in the FPGA or DSP that MAIN reads and writes over its UART.
+- **Ring buffer**: A fixed set of slots used as a queue that wraps around; MAIN's CAT queue has 60 slots.
+- **rpmsg-lite**: NXP's library for passing messages between two cores through shared memory.
+- **RTOS**: Real-time operating system: a small kernel that switches between tasks and wakes them on events or timers.
+- **RX651**: The Renesas RX microcontroller on the MAIN board that owns the radio state, CAT and TX/RX switching.
+- **RZ/A1H**: The Renesas ARM chip on the DISPLAY board: touch screen, keys, knobs, SD card, firmware updates.
+- **Salt**: Extra bytes mixed into a checksum so that a standard algorithm on the data alone does not reproduce it (here `A6 EC 9E 13`).
+- **SCI**: Renesas name for the RX651's serial interface (UART); SCIF is the RZ/A1H's FIFO UART.
+- **screen packet**: A frame from MAIN whose first byte names the screen and whose rest carries the content to draw.
+- **SDR**: Software-defined radio: a radio that digitises the RF early and does mixing and filtering in logic or software.
+- **SEMA42**: RT685 hardware semaphore block; a gate that only one core can hold at a time.
+- **Serial boot mode**: RX651 start-up mode, selected by a pin at reset, in which the boot ROM accepts programming commands over SCI1.
+- **service CAT commands**: The undocumented `SP…` CAT family (`SPSR/SPSW`, `SPDR/SPDW`) that reads and writes FPGA/DSP registers directly.
+- **Settings image**: The 10 665-byte block of settings and memory channels dumped by `E8` and restored by `E9`.
+- **SFL**: Yaesu's firmware file container: 512-byte comment box, 64-byte tag line, payload scrambled with a 43-byte additive key.
+- **shadow register**: MAIN's copy of the last value a remote register acknowledged; a write is sent only when the wanted value differs.
+- **shift register**: A chip that takes bits in serially and presents them on parallel outputs; MAIN uses a chain of them to reach the PA board.
+- **soft timer**: A counter in RAM, advanced by a timer interrupt, that code can start and later check for expiry without waiting.
+- **SPI**: A simple synchronous serial bus (clock, data out, data in, chip select) used for flash, EEPROM and fast links.
+- **SPI flash**: A serial NOR flash chip; DISPLAY boots from a 16 MB Winbond W25Q128.
+- **S-record (Motorola)**: Text format for firmware: each line holds an address, data bytes and a checksum.
+- **sum8**: Checksum = low byte of the sum of all bytes before it.
+- **super-loop**: A program with no operating system that calls the same list of functions over and over in an endless loop.
+- **SWD**: ARM's two-wire Serial Wire Debug, a slimmer alternative to JTAG for Cortex-M chips.
+- **SWR**: Standing-wave ratio, computed by MAIN from forward and reflected power.
+- **task**: One independent thread of work under an RTOS, with its own stack and priority.
+- **thin renderer**: A display processor that only draws what another processor describes and holds no logic of its own.
+- **TOT**: Time-out timer that limits the length of one transmission.
+- **TTL**: Logic-level serial signalling (0/5 V here) rather than RS-232 voltage levels.
+- **UART**: Asynchronous serial port (start bit, data bits, stop bits), the RX651 calls them SCI.
+- **USERCODE**: A 32-bit value stored in an FPGA bitstream and readable over JTAG; identifies which design is loaded.
+- **Verilator**: An open-source simulator that turns Verilog into a fast C++ model; used for the recovered FPGA netlist.
+- **VFO**: Variable frequency oscillator: the radio's tuning "slot" (VFO A/B) holding frequency and mode.
+- **VOX**: Voice-operated transmit, triggered by a voice-detect bit from the DSP.
+- **watchdog**: A hardware timer that must be refreshed regularly; if the program hangs, it fires and forces a recovery action.
+- **Waterfall**: The scrolling history display of the spectrum over time.
+- **XC7A50T**: The Xilinx Artix-7 FPGA on the SDR module that digitises, mixes and filters the RF.
+- **XIP (execute in place)**: Running code directly from external flash instead of copying it to RAM first.
+- **XOS**: Cadence's small real-time kernel for Xtensa/HiFi cores; runs the DSP's threads.
