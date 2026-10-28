@@ -185,7 +185,7 @@ VFO. The check uses the transmit frequency including the TX clarifier (XIT), so 
 frequency and transmit is refused; the RX clarifier (RIT) has no effect. *(An earlier version of this guide read these rows as zero-width and concluded that 60 m TX could never work; that was wrong.)*
 
 These channels predate the US rules of February 2026, which add a 5351.5–5366.5 kHz segment that firmware V01-12 doesn't know about.
-Issue [#103](https://github.com/Reid-n0rc/FT-710_Firmware/issues/103) plans the fix.
+Issue [FT-710_Custom_Firmware#2](https://github.com/Reid-n0rc/FT-710_Custom_Firmware/issues/2) plans the fix.
 
 ![A frequency axis from 5320 to 5410 kHz: the Europe row is a green bar; the US rows are one-hertz channel rows, each allowed at its exact frequency from a 60 m memory; two boxes work through the test](img/03-us-60m-quirk.svg)
 
