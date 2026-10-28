@@ -12,15 +12,17 @@ signal from the antenna to the speaker and from the microphone back to the anten
 
 *Figure 1.1 — The units of the FT-710 and the four programmable chips (coloured). The placement is a sketch, not the real board layout.*
 
-Yaesu's service manual lists four boards: **MAIN**, **PA**, **DISPLAY** and **JACK**. A fifth part, the **SDR module**, plugs into the
-MAIN unit through two connectors: a 60-pin board-to-board connector for the digital signals and a small one for RF. The manual draws the
+Yaesu's service manual lists four boards: **MAIN**, **PA**, **DISPLAY** and **JACK**. A fifth part, the **SDR module**, is a separate
+small board mounted **underneath the MAIN unit**. It is screwed to the chassis floor with thermal pads, so the chassis works as its heat
+sink. It connects to the MAIN unit through a 60-pin board-to-board connector (J2002) and a 10-pin connector for the RF lines (J3003).
+The exploded view also shows a short wire assembly, TT9207967, between the two boards *(inference: the RF lines)*. The manual draws the
 SDR module only as a box. None of its parts are in the parts list, so everything we know about its insides comes from its firmware.
 
 - The **DISPLAY unit** is the front panel. It holds the RZ/A1H, a 16 MB [SPI](Glossary#glossary) flash with the DISPLAY program, the SD card
   slot, the touch controller, the keys and encoders, a clock chip with a backup battery, and an FT4222H USB bridge.
 - The **MAIN unit** holds most of the radio. The RX651 sits here with its settings [EEPROM](Glossary#glossary). So do the RT685 with its own
   16 MB [QSPI](Glossary#glossary) flash and the audio [codec](Glossary#glossary), the receive front end, the USB hub and its chips, and the DVI/HDMI output.
-  The SDR module, with its fast ADC, the FPGA and the FPGA's own flash chip, plugs in here.
+  The SDR module, with its fast ADC, the FPGA and the FPGA's own flash chip, is mounted underneath it.
 - The **PA unit** has the power amplifier and no processor. Shift registers, a small DAC and some sensors let the MAIN CPU control it
   over a serial bus.
 - The **JACK unit** carries the front phones and mic jacks and has no processor either.
@@ -88,17 +90,19 @@ Follow a signal from the antenna to your ears:
    balun transformer. MAIN picks the filter and switches the preamps and attenuators through a chain of serial shift registers.
    **There is no mixer and no local oscillator anywhere in this chain.** The block diagram labels the line into the SDR module
    "RX-IN 0.03–75MHz": the whole band, from 30 kHz to 75 MHz, goes straight to the ADC. This is a **direct-sampling** receiver. A
-   separate "DITHER" line from the SDR module is high-pass filtered and added to the ADC input. Dither is a small noise signal outside
+   separate "[DITHER](Glossary#glossary)" line comes back from the SDR module, where Yaesu's diagram puts a D/A converter that makes it; it is
+   high-pass filtered and added to the ADC input. Dither is a small noise signal outside
    the wanted band that makes a direct-sampling ADC's errors behave like noise rather than spurs *(inference for its purpose)*.
-2. **ADC.** On the SDR module a fast ADC turns the RF into a stream of numbers. A 35.7 MHz oscillator on the MAIN unit feeds a 250 MHz
-   clock into the module, which is divided by 2: the FPGA, and most likely the ADC, run at 125 MHz. The ADC's part number is not in the service manual, so its exact sample
-   rate is not proven yet. The service manual's module box reads "Operating clock 125MHz, Divide 250MHz
-   by 2", and MAIN treats 62.5 MHz (half of 125) as a boundary: it flips an FPGA control bit there and mirrors the scope frequency about
-   it. So **125 million samples per second is the most likely rate** *(inference, strong)*. An independent test report by DC4KU adds that
-   the ADC is a **dual-channel 14-bit** converter, the same one as in the FT-DX10. The FPGA combines its two channels so that the
-   receiver overloads later, and dither goes into both inputs. Two channels sharing the data wires, one on each clock edge, explain the
-   wiring that had looked like a single faster ADC. Signals above 62.5 MHz (for example the
-   70 MHz band) are then received "folded" from the second Nyquist zone, and the 56–75 MHz band-pass filter keeps out their mirror image.
+2. **ADC.** On the SDR module, Yaesu's receiver diagram shows a **divider** that splits the signal into **two ADC channels**. An
+   independent test report by DC4KU identifies the converter as a **dual-channel 14-bit** ADC, the same one as in the FT-DX10. The FPGA
+   adds the two channels together, so the receiver overloads later than one channel would.
+   A 35.7 MHz oscillator on the MAIN unit feeds a 250 MHz clock into the module, which divides it by 2 ("Operating clock 125MHz,
+   Divide 250MHz by 2" on the block diagram). MAIN treats 62.5 MHz, half of 125, as a boundary: it flips an FPGA control bit there and
+   mirrors the scope frequency about it. So each channel most likely samples at **125 million samples per second** *(inference, strong;
+   the ADC's part number is not in the service manual)*. The FPGA reads the two channels over the same 14 wire pairs, one channel on
+   each clock edge. That wiring had first looked like a single, faster ADC.
+   Signals above 62.5 MHz, for example the 70 MHz band, are received "folded" from the second [Nyquist zone](Glossary#glossary). The 56–75 MHz band-pass
+   filter keeps out their mirror image.
 3. **FPGA "tuner".** The FPGA multiplies the samples with a digital oscillator ([NCO](Glossary#glossary)) set to your frequency. That moves the
    wanted signal down to near zero, where a bank of filters cuts out a narrow slice and drops the sample rate. This is the classic
    digital down-converter ([DDC](Glossary#glossary)). The blocks inside the FPGA are recognised from its lookup tables and multiplier use *(inference)*.

@@ -28,6 +28,7 @@ Short definitions of the terms used in this guide, in alphabetical order.
 - **DDC**: Digital down-converter: mixes a sampled RF signal down to near zero and filters it to a narrow, slower stream.
 - **DDR**: Double data rate; one bit on each clock edge.
 - **Destination code / region table**: The stored region code and the table of TX frequency ranges it selects.
+- **Dither**: A small noise signal, outside the wanted band, added to an ADC's input so that its conversion errors turn into harmless noise instead of spurs.
 - **DMA**: Direct memory access: hardware that copies data between a peripheral and memory without the CPU.
 - **double buffering**: Drawing into a hidden copy of a frame buffer and then swapping it with the visible one, to avoid flicker.
 - **DSP**: Digital signal processor; here the HiFi4 core in the i.MX RT685 (the "IFDSP").
@@ -64,6 +65,7 @@ Short definitions of the terms used in this guide, in alphabetical order.
 - **NCO**: Numerically controlled oscillator: the digital local oscillator inside the FPGA that sets the receive or transmit frequency.
 - **Netlist**: A list of circuit cells and the wires (nets) between them.
 - **NMI**: Non-maskable interrupt, an interrupt that software cannot switch off; MAIN's watchdog raises one instead of resetting.
+- **Nyquist zone**: A slice of frequencies half a sample rate wide. At 125 MSPS the first zone is 0–62.5 MHz; signals in the second zone (62.5–125 MHz) appear mirrored into the first.
 - **Operating record**: The 90-byte record per VFO that holds mode, settings, clarifier, frequency and name; memories use the same layout.
 - **Option-setting memory**: 116 bytes in the RX651 flash that hold its protection and start-up settings (ID code, lock bits, watchdog start).
 - **OTP fuses**: One-time-programmable bits in the RT685 that can enable signed or encrypted boot.

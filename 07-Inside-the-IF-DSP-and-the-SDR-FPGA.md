@@ -230,7 +230,8 @@ What the netlist shows for certain:
 - **One clock for almost everything.** An LVDS clock from the ADC drives every multiplier, the block RAMs and all but about
   300 flip-flops. It runs at **125 MHz** *(inference, high: the UART bit timer divides by 1,086, which is 115,200 baud at
   125 MHz, and the service manual says "Operating clock 125MHz, Divide 250MHz by 2")*. A second LVDS clock from the ADC
-  captures 14 data pairs at double data rate ([LVDS](Glossary#glossary), [DDR](Glossary#glossary)).
+  captures 14 data pairs at double data rate ([LVDS](Glossary#glossary), [DDR](Glossary#glossary)): the two 14-bit channels of the dual ADC, one on
+  each clock edge *(inference, from DC4KU's "dual-channel 14-bit ADC")*.
 - **Two cascaded clock generators** ([MMCM](Glossary#glossary)s) make a clock of about 28 MHz *(inference from the divider
   settings)* that goes straight to one output pin. Its role is open. It may well be `DSP_CLK`, the DSP's 18.432 MHz clock: the
   28 MHz reading needs a clock generator setting outside the chip's legal range, so one divider is probably misread, and one other
@@ -280,7 +281,7 @@ flowchart LR
   subgraph SDR["SDR FPGA"]
     S1["Package: CSG324 or FGG484?<br/>(read the chip marking)"]
     S2["Which pins carry the scope SPI<br/>and the I2S ports?"]
-    S3["ADC and DAC part numbers"]
+    S3["ADC and DAC part numbers<br/>(dual 14-bit ADC)"]
     S4["Multiplier modes<br/>(OPMODE not decoded)"]
     S5["What enables x?<br/>Role of the 28 MHz clock?"]
   end
@@ -298,6 +299,8 @@ flowchart LR
   WAV. Either the scope/record thread resamples, or the WAV header is nominal.
 - **Codec clock.** No M33 code selects the codec's master-clock output, so the DSP must do it, or the pin keeps its reset
   setting *(inference)*.
+- **ADC.** It is a dual-channel 14-bit converter, most likely at 125 MSPS per channel, but the part number is unknown, and the
+  logic that adds the two channels has not been located in the netlist yet.
 - **FPGA package.** The bitstream does not record the package. Only the CSG324 and FGG484 packages connect every pin
   the design uses, so the pin-to-ball map, and with it the J2002 pin path, stays open until someone reads the chip marking
   (chapter 8).
